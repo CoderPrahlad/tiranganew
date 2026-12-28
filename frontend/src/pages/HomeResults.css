@@ -101,5 +101,25 @@
 .tg-quick a {grid-template-rows:65% 35%}
 .tg-head button {display:grid;place-items:center end}
 .tg-head button svg {display:none}
+.tg-auth {display:flex;gap:min(2vw,8px)}
+.tg-auth a {display:grid;place-items:center;width:min(19vw,76px);height:min(6.7vw,27px);border:1px solid var(--sky);border-radius:5px;color:var(--sky);font: min(3vw,12px) Georgia,serif}
+.tg-auth a:last-child {background:var(--blue-button);color:white;font-weight:bold}
+.club-shell:has(.tg-auth) .tg-nav a:nth-child(2)::after {display:none}
+#root .club-shell:has(.tg-auth) :is(#sec-slots,#sec-sports,#sec-casino,#sec-fishing,#sec-rummy) {margin-top:10.4%}
+.club-shell:has(.tg-auth) :is(#sec-slots,#sec-sports) .club-card img {object-fit:contain;object-position:bottom}
+.club-shell:has(.tg-auth) #sec-slots .club-card {background:linear-gradient(#27abf6,#2979ef)}
+.club-shell:has(.tg-auth) #sec-sports .club-card {background:linear-gradient(145deg,#324890,#4a6dc1)}
+body:has(.tg-rewards[open]) {overflow:hidden}
+.tg-rewards {position:fixed;inset:auto 0 0;margin:0 auto;padding:0;border:0;width:min(calc(92vw + 28px),calc(100vw - 2px),396px,100dvh);max-width:none;max-height:none;background:transparent;color:#eef0ff;container-type:inline-size}
+.tg-rewards::backdrop {background:rgb(0 0 0 / 50%)}
+.tg-rewards section {position:relative;margin-top:14cqw;height:86cqw;border-radius:5.33cqw 5.33cqw 0 0;text-align:center;background:linear-gradient(180deg,#295899,transparent 21cqw),#2b336e;font:600 3.73cqw/5.6cqw Bahnschrift,Arial,sans-serif}
+.tg-rewards img {position:absolute;top:-13cqw;left:28%;width:44%;height:38cqw;object-fit:contain}
+.tg-rewards h2 {position:absolute;top:27.5cqw;width:100%;font:bold 5.33cqw/8cqw Arial}
+.tg-rewards h2::before,.tg-rewards h2::after {content:"";display:inline-block;margin:0 3cqw;width:3.5cqw;height:2cqw;border-radius:100%;background:#298ef1;box-shadow:2cqw 2cqw #61acff,-1.6cqw -1.8cqw #298ef1;transform:rotate(23deg)}
+.tg-rewards h2::after {transform:scaleX(-1) rotate(23deg)}
+.tg-rewards p {position:absolute;top:41cqw;inset-inline:5%}
+.tg-rewards span {color:var(--sky)}
+.tg-rewards button {position:absolute;left:10%;width:80%;top:76cqw}
+.tg-rewards button:first-of-type {top:61cqw;height:11.2cqw;border-radius:8cqw;background:var(--blue-button);font-size:4.26cqw;font-weight:bold}
 .tg-head button::after {content:"";width:25px;height:21px;border-radius:5px;background:#4164a6}
 .tg-head button::before {content:"";position:absolute;right:calc(3.4% + 8px);width:9px;height:9px;transform:translateY(-2px) rotate(45deg);border:solid #74b8ff;border-width:0 1.5px 1.5px 0}

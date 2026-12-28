@@ -13,6 +13,39 @@ import './Home.css';
 import './Tiranga.css';
 import './HomeResults.css';
 import {HomeTop,HomeFooter,groups} from '../components/TirangaHome';
+import useAuthStore from '../store/authStore';
+
+const guestCovers={
+  slots:['JILI','PG','JDB','Microgaming','CQ9','Evolution'],
+  sports:['Sports','Sports','ARBET'],
+  casino:['Crazy Time','Dragon Tiger','American Roulette','Super Andar Bahar','Auto Roulette','Super Sic Bo'],
+  fishing:['Fishing','Fishing','Jackpot Fishing','Dinosaur Tycoon','Bombing Fishing','Happy Fishing']
+};
+
+function GuestRewards(){
+  const dialog=useRef(null);
+  const navigate=useNavigate();
+  useEffect(()=>{
+    function promptLogin(e){
+      if(!e.target.closest('.club-card,.club-section-title button,.club-banner a,.tg-nav a:not([href="/"]),.tg-info a[href="/wallet"]')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      dialog.current.showModal();
+    }
+    document.addEventListener('click',promptLogin,true);
+    return ()=>document.removeEventListener('click',promptLogin,true);
+  },[]);
+  return <dialog ref={dialog} className="tg-rewards" aria-labelledby="rewards-title"
+    onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
+    <section>
+      <img src="/images/tiranga/event-gift.png" alt=""/>
+      <h2 id="rewards-title">Event Rewards</h2>
+      <p>Log in to participate in the <span>event rewards</span> and unlock all 8 exclusive rewards</p>
+      <button onClick={()=>navigate('/login')}>Log in now to participate</button>
+      <button onClick={()=>dialog.current.close()}>Don't log in yet, continue browsing</button>
+    </section>
+  </dialog>;
+}
 
 const art = new Map(sections.flatMap(s=>s.games).map(g=>[g.id,g]));
 
@@ -20,6 +53,7 @@ const order = ['popular','lottery','original','slots','sports','casino','fishing
 const priority = id => order.includes(id) ? order.indexOf(id) : order.length;
 
 export default function Home() {
+  const guest=useAuthStore(s=>!s.accessToken);
   const location=useLocation(),navigate=useNavigate();
   const pending = useRef(null);
   const [opening, setOpening] = useState(null);
@@ -67,7 +101,7 @@ export default function Home() {
   const referenceRtp = [97.51,97.96,96.03,96.2,96.55,97.38];
   const picks = ['aviator','chicken-road-2','vortex','wingo','aviator','mines'].map((id,i)=>{
     const game=byId.get(id);
-    if(!game&&!preview)return null;
+    if(!game&&!preview&&!guest)return null;
     return {...game,id,title:game?.title||['Aviator','Chicken Road 2','Vortex','Win Go','Aviator','Mines'][i],
       artId:'pick-'+i,referenceRtp:referenceRtp[i],thumbnail:'/images/tiranga/'+covers[i]};
   });
@@ -95,8 +129,24 @@ export default function Home() {
     ...rummy.games.filter(g=>!vendors.includes(g.id))
   ];
   categories.sort((a,b) => (a===rummy?100:priority(a.id)) - (b===rummy?100:priority(b.id)));
+  if(guest){
+    const rates=[96.37,97.87,97.15,97.98,97.23,96.36];
+    popular.games=picks.map((g,i)=>({...g,referenceRtp:rates[i]}));
+    lottery.games=sequence.map(id=>({id,title:names[id],thumbnail:'/images/tiranga/'+id+'.png'}));
+    original.games=[picks[0],picks[1],{id:'pubg-mini',title:'PUBG Mini',thumbnail:'/images/tiranga/pubg-mini.png'},picks[2],picks[4],{...picks[5],thumbnail:'/images/tiranga/original0.png'}]
+      .map(g=>({...g,referenceRtp:null}));
+    rummy.games=rummy.games.slice(0,2);
+    for(const category of categories){
+      const id=category.id;
+      if(!order.includes(id)) category.games=[];
+      if(guestCovers[id]) category.games=guestCovers[id].map((title,i)=>({
+        id:id+i,title,thumbnail:'/images/tiranga/'+id+i+'.png'
+      }));
+    }
+  }
   return (
     <>
+      {guest&&<GuestRewards/>}
       <HomeTop categories={categories} alerts={alerts.data?.announcements||[]} banners={banners.data?.banners||[]} bannerArt={bannerArt}/>
       {opening && <div className="game-opening">
         {opening.failed ? <div role="alert">Unable to load game.
@@ -105,7 +155,7 @@ export default function Home() {
         <button onClick={() => {pending.current?.abort(); pending.current=null; setOpening(null);}}>Cancel</button>
       </div>}
       {site?.maintenance&&<p className="px-3 py-2 text-sm text-amber-200 break-words">{site.maintenance}</p>}
-      {preview ? <button className="club-retry" onClick={catalogue.reload}>Offline preview &middot; Retry connection</button> : <Loading state={catalogue}/>}
+      {!guest&&(preview ? <button className="club-retry" onClick={catalogue.reload}>Offline preview &middot; Retry connection</button> : <Loading state={catalogue}/>)}
       {categories.filter(c=>c.id!=='hzura' && c.games.length).map(section => <SectionPanel key={section.id} onLottery={openLottery} section={section} onNotice={game=>show({game})}/>)}
 
       <Leaderboard/>

@@ -38,7 +38,8 @@ export function HomeTop({banners,alerts,categories,bannerArt}){
   return <>
     <header className="tg-head" hidden={compact}>
       <Link to="/"><img src={base+'logo.png'} alt="Tiranga"/></Link>
-      <button aria-label="Messages and account" onClick={()=>setMenu(true)}><Icon name="messageIconRed"/></button>
+      {user ? <button aria-label="Messages and account" onClick={()=>setMenu(true)}><Icon name="messageIconRed"/></button>
+        : <div className="tg-auth"><Link to="/login">Log in</Link><Link to="/register">Register</Link></div>}
     </header>
     {menu&&<Panel title={menu===true?"Messages":menu} onClose={()=>setMenu(false)}>
       {menu!==true?<p>No games available in this category right now.</p>:<div className="tg-menu">
