@@ -1,0 +1,32 @@
+﻿.ac-page .ac-fullview:has(.safe-page) .ac-fullview-body {padding:2.8cqw 3.2cqw 6cqw}
+.ac-page .ac-fullview:has(.safe-page) .ac-fullview-header {height:12.3cqw;background:#2b336e}
+.ac-page .ac-fullview:has(.safe-page) .ac-fullview-title {font:4.8cqw Arial}
+.ac-page .ac-safe {position:relative}
+.ac-page .ac-safe b {position:absolute;right:5.5cqw;top:3.3cqw}
+.ac-page .ac-safe i {position:absolute;right:2cqw;top:3.3cqw}
+.safe-page {font:3.2cqw/1.2 Arial;color:#adb8dc}
+.safe-rate {margin:0 auto 2.8cqw;width:41.6cqw;line-height:5.4cqw;background:#2b336e;color:#ff564c;border-radius:6cqw;text-align:center}
+.safe-card {background:url(/images/tiranga/wallet-card.png) center/100% 100% no-repeat;height:34.6cqw;padding:3.8cqw 3.4cqw 0;color:white}
+.safe-card>div,.safe-card button,.safe-page h2,.safe-page article {display:flex;align-items:center;gap:1cqw}
+.safe-card svg:first-child {width:5cqw;height:5cqw}
+.safe-card button {margin-left:auto;border:1px solid white;border-radius:2cqw;font-size:3cqw;padding:.5cqw 3.7cqw}
+.safe-card button svg:first-child {width:3.8cqw;height:3.8cqw;color:white}
+.safe-card strong {display:block;font:bold 6.4cqw Arial;margin:2.1cqw 0 3.8cqw}
+.safe-card>div:last-child {font-size:3cqw}
+.safe-card b {font-size:4cqw}
+.safe-summary {margin-top:2.8cqw;background:#2b336e;border-radius:1.3cqw;text-align:center;padding:4cqw 2cqw 1.2cqw}
+.safe-income,.safe-actions {display:grid;grid-template-columns:1fr 1fr}
+.safe-income>div+div {border-left:1px solid #3c4b8e}
+.safe-income strong {display:block;font:4.6cqw/7.5cqw Arial;color:white}
+.safe-income>div:first-child strong,.safe-summary>p {color:#ff5245}
+.safe-income small {border:1px solid;border-radius:4cqw;line-height:4.4cqw;margin:1.6cqw 2.6cqw 0;font-size:2.8cqw;color:#8898cb}
+.safe-actions {gap:2.4cqw;margin-top:3.2cqw}
+.safe-actions button,.safe-all {font-size:3.8cqw;color:#61acff;border:1px solid #61acff;border-radius:1.3cqw;height:9.4cqw}
+.safe-actions button+button {background:#61acff;color:white}
+.safe-page .safe-summary>p {margin:3.6cqw 0 4.8cqw;color:#ff554a;text-align:left;font-size:3cqw}
+.safe-page h2 {color:white;font-size:4.2cqw;margin:8.4cqw 0;gap:2cqw}
+.safe-page h2 svg {width:5.8cqw;height:5.8cqw;color:#61acff}
+.safe-all {width:100%;border-radius:7cqw;height:10.6cqw}
+.safe-page article {justify-content:space-between;padding:2.6cqw 2cqw;margin-bottom:2cqw;background:#2b336e;border-radius:2cqw;color:white}
+.safe-page .member-modal {background:#2b336e;color:white;font:14px/1.4 Arial;max-width:380px}
+.safe-page form button[type=button] {color:#61acff;display:block;margin:8px 0 0 auto}

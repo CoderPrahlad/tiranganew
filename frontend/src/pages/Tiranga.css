@@ -1,0 +1,77 @@
+html #root .club-shell[class] {
+  --sky:#61acff;
+  --surface:#2b336e;
+  --blue-button:linear-gradient(110deg,#27a9f2,#2979ef);
+  background:#212858;
+  font-family:Arial,sans-serif;
+}
+.tg-head,.tg-nav,.tg-add {display:flex;align-items:center}
+.tg-head {
+  position:sticky;top:0;z-index:25;background:var(--surface);
+  height:min(12.4vw,50px);justify-content:space-between;padding:0 3.4%;
+}
+.tg-head img {width:min(38vw,152px)}
+.tg-head button {width:36px;height:40px;color:var(--sky)}
+.tg-head svg {width:29px;height:29px;margin-left:auto}
+.tg-menu {display:grid;gap:12px}
+.tg-menu a {background:#2879ef;text-align:center;border-radius:24px;padding:10px}
+.club-shell .club-banner {margin:2.8% 3.4% 0;aspect-ratio:2.19;border:0;box-shadow:none;border-radius:11px}
+.club-shell .club-banner img {object-fit:fill}
+.club-shell .club-banner-controls {opacity:0;transition:opacity .2s}
+.club-banner:is(:hover,:focus-within) .club-banner-controls {opacity:1}
+.club-shell .club-announcement {margin:2.6% 3.4% 1.8%;padding:0}
+#root .club-shell .club-announcement>div:first-child {background:var(--surface);border:none;height:min(10vw,40px)}
+#root .club-announcement>div:first-child a {background:var(--blue-button);padding:4px 16px;color:white;border:1px solid #70b8ff;line-height:18px}
+.club-announcement>div:first-child a:before {content:"♦ ";color:white}
+.tg-categories {
+  display:grid;grid-template-columns:repeat(6,1fr);gap:min(2.6vw,10.4px) 3%;
+  margin:0 3.4%;grid-auto-rows:min(18.8vw,75px);
+}
+.tg-categories a {position:relative;grid-column:span 2}
+.tg-categories a:nth-child(-n+2) {grid-column:span 3}
+.tg-categories img {position:absolute;height:100%;width:min(25.33vw,101px);max-width:100%;object-fit:contain;object-position:left bottom;bottom:0}
+.tg-categories img:first-child {width:112%;max-width:none;height:120%;left:-6%;top:-3%;object-fit:fill}
+.tg-categories strong {position:absolute;right:5%;bottom:23%;font:bold min(3.3vw,13px) Georgia,serif}
+.tg-categories a:nth-child(n+3):nth-child(-n+5) strong {top:14%;bottom:auto}
+.tg-categories a:nth-child(n+6) strong {bottom:15%}
+#root .club-shell .club-panel {margin:5.6% 3.4% 0;background:none;box-shadow:none;border-radius:0;scroll-margin-top:60px}
+.club-shell .club-section-title {padding:0;gap:4px;box-shadow:none;margin-bottom:6px}
+#root .club-shell .club-panel h2 {width:auto;background:none;border:0;padding:0;font:bold min(4vw,16px)/1.4 Arial,sans-serif}
+.club-shell .club-section-title h2:before,.tg-wins h3:before {
+  content:"";display:inline-block;width:.75em;height:.9em;margin-right:.35em;
+  background:var(--sky);border-radius:80% 0 65% 50%;transform:rotate(-35deg);
+}
+.club-shell .club-section-title button {background:none;border:1px solid #a5aed0;color:var(--sky);font:bold 12px Arial;height:24px;min-width:24px;color:var(--sky)}
+#root .club-section-title button[aria-pressed] {min-width:70px}
+.club-shell .club-panel>.grid {padding:0;gap:10px 2.4%}
+.club-shell .club-panel .club-card {aspect-ratio:.74;border:0;border-radius:10px;box-shadow:none}
+.club-card:has(img[src*="/tiranga/"]) strong {clip-path:inset(50%)}
+#sec-lottery .club-card strong {clip-path:none;background:linear-gradient(transparent,#202858);padding-bottom:6%}
+#sec-lottery .club-card img {object-fit:contain}
+
+.tg-nav {
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:40;
+  width:min(100%,400px);height:calc(min(17vw,68px) + env(safe-area-inset-bottom));
+  padding-bottom:env(safe-area-inset-bottom);background:linear-gradient(transparent 48%,#0d1945 48%);color:#aab4d1;
+}
+.tg-nav a {width:20%;text-align:center;font-size:min(3vw,12px);padding-top:8px}
+.tg-nav svg {width:min(6vw,24px);height:min(6vw,24px);margin:0 auto 4px}
+.tg-nav a[aria-current=page],.tg-nav a:nth-child(3) {color:var(--sky)}
+.tg-nav a:nth-child(3) {position:relative;font-weight:bold;align-self:stretch;display:flex;align-items:flex-end;padding:0}
+.tg-nav::before,.tg-nav::after {content:"";position:absolute;top:0;width:40%;height:100%;background:#0d1945;z-index:-1}
+.tg-nav::before {left:0;border-top-right-radius:16px}
+.tg-nav::after {right:0;border-top-left-radius:16px}
+.tg-nav .tg-wheel {position:absolute;left:0;bottom:7%;width:100%;max-width:none}
+.tg-nav a:nth-child(3) span {position:relative;display:block;width:100%;height:51%;padding-top:6%;background:#202138;border-top:1px solid #ffca90;font-size:min(3.3vw,13px)}
+.tg-footer {margin:24px 3.4%;font-size:14px;color:#c6cfeb}
+.tg-footer p {margin:14px 0}
+
+.tg-add {position:fixed;left:50%;transform:translateX(-50%);bottom:calc(min(31vw,124px) + env(safe-area-inset-bottom));z-index:24;justify-content:center;gap:6px;background:var(--blue-button);border-radius:40px;color:white;font-size:min(3.4vw,14px);font-weight:bold;width:min(49vw,196px);height:min(10.8vw,43px)}
+.tg-add img {width:25px}
+
+.tg-footer .auth-lang {position:relative;display:flex;gap:6px;align-items:center;min-height:40px}
+.tg-footer select {position:absolute;inset:0;width:100%;opacity:0}
+.tg-footer .auth-lang:focus-within {outline:2px solid var(--sky)}
+.tg-footer .kh-action svg {width:24px;height:24px}
+.tg-head svg {opacity:.75}
+.tg-nav a:nth-child(2)::after {content:"";position:absolute;top:28%;left:32%;background:#f55;width:7px;height:7px;border-radius:50%}

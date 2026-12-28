@@ -1,0 +1,70 @@
+﻿.ad-page {container-type:inline-size;min-height:100dvh;background:#212858;color:white;--card:#2b336e;--light:#37498e;--sky:#61acff;--muted:#acb6d6;font:14px/1.15 Arial,sans-serif;padding-bottom:32px}
+.ad-page>header {position:sticky;top:0;z-index:1;background:var(--card);font-size:4.8cqw;text-align:center;line-height:12.3cqw}
+.ad-page>header button {position:absolute;left:0;width:12cqw;font:8cqw/12cqw Arial}
+.ad-page svg {width:6.4cqw;height:6.4cqw;color:var(--sky)}
+.ad-page .member-modal {background:var(--card)}
+.ad-page .member-modal button {background:var(--light)}
+.ad-page .ad-action {display:flex;justify-content:center;align-items:center;gap:1.5cqw;border-radius:8cqw;height:9.5cqw;font-size:4.1cqw;background:linear-gradient(110deg,#28aaf1,#2979ef)}
+.ad-action:disabled {background:#444354}
+.ad-tabs {display:flex;overflow-x:auto;scrollbar-width:none;gap:2.4cqw;margin:1.4cqw 2cqw 4cqw;padding-inline:2.4cqw}
+.ad-tabs button {flex:none;width:25.5cqw;height:13.5cqw;border-radius:1.3cqw;background:var(--card);font-size:3.2cqw;color:var(--muted)}
+.ad-tabs button[aria-pressed=true] {color:white;background:linear-gradient(110deg,#28aaf1,#2979ef)}
+.ad-tabs svg {margin:auto;width:5.6cqw;height:6cqw;color:inherit}
+.ad-rebate {margin:0 3.2cqw;padding:3.2cqw 2cqw 2cqw;background:var(--card);border-radius:1.4cqw;font-size:3.8cqw}
+.ad-count {display:flex;align-items:center;gap:1.3cqw;color:var(--sky);font-size:3cqw;margin:1.1cqw 0 2.6cqw;border:1px solid;border-radius:1.3cqw;width:33.5cqw;height:6.6cqw;padding-left:2cqw}
+.ad-count svg {width:4.2cqw;height:4.2cqw}
+.ad-rebate strong {display:flex;align-items:center;gap:2cqw;font-size:4.8cqw;margin-bottom:2.8cqw}
+.ad-rebate p,.ad-rebate span,.ad-rebate small {display:block;color:var(--muted);font-size:3cqw;padding:2.2cqw 2cqw}
+.ad-rebate p,.ad-rebate span {background:var(--light);border-radius:1.3cqw}
+.ad-rebate p {width:85%}
+.ad-rebate>div {display:flex;gap:2cqw;margin-top:2cqw}
+.ad-rebate span {flex:1}
+.ad-rebate b {display:block;font-size:4cqw;color:#ffa31b;margin-top:1.3cqw}
+.ad-rebate .ad-action {width:98%;margin-top:.5cqw}
+.ad-history {margin:4cqw 3.2cqw;padding-left:2cqw;border-left:.8cqw solid var(--sky);font:bold 4.8cqw/4cqw Arial}
+.ad-all {display:block;width:93.6%;height:10cqw;border:1px solid;border-radius:6cqw;color:var(--sky);background:var(--card);margin:auto;font-size:3.6cqw}
+.ad-jackpot {background:#ff8361 url(/images/activity/superJackpot-BqZw7ipY.png) center/cover;height:49.5cqw;padding:5.3cqw 3.3cqw}
+.ad-jackpot h2 {font-size:5.6cqw;font-weight:bold;margin-bottom:6.6cqw}
+.ad-jackpot p {width:50cqw;font-size:3cqw;line-height:1.15;margin-top:3cqw}
+.ad-page .ad-batch {width:93.6%;margin:2.6cqw auto 4cqw;color:#7a86b4;font-size:3cqw}
+.ad-batch svg {color:inherit}
+.ad-options {display:flex;gap:2.8cqw;margin:0 3.2cqw}
+.ad-options button {display:flex;align-items:center;justify-content:center;gap:3cqw;flex:1;height:11.8cqw;background:var(--card);border-radius:1.5cqw;font:3.5cqw Georgia,serif}
+.ad-empty {background:var(--card);border-radius:2cqw;margin:4cqw 3.2cqw;text-align:center;color:var(--muted);font-size:3.8cqw;height:49cqw;padding-top:6.6cqw}
+.ad-empty svg {width:52cqw;height:30cqw;margin:0 auto 4cqw}
+.ad-go {margin:auto;width:88.4%;color:#182859}
+.ad-gift {background:url(/images/activity/box-CdFPZL8j.png) top center/100% 47.2cqw no-repeat,linear-gradient(103deg,#faac48,#f7602b);padding:3.4cqw 0 3.4cqw 4.8cqw;font-size:3cqw}
+.ad-gift h2 {font:bold 4.8cqw Arial}
+.ad-gift p {font-size:3.4cqw;margin:3.2cqw 0}
+.ad-gift div {display:flex;align-items:center;gap:1.4cqw;margin-bottom:2cqw}
+.ad-gift i {background:white;color:#fa9b41;border-radius:50%;width:3.6cqw;text-align:center;font-style:normal}
+.ad-gift button {font-size:3.2cqw;border:1px solid;border-radius:4cqw;padding:1.2cqw 1.6cqw}
+.ad-start,.ad-table {background:var(--card);border-radius:2.6cqw;margin:2.6cqw auto;width:93.6%;text-align:center;overflow:hidden}
+.ad-start {color:#fc342e;height:17.3cqw;font:bold 4.2cqw Arial}
+.ad-start b {display:block;background:var(--light);width:60%;margin:0 auto 1.5cqw;color:white;border-radius:0 0 6cqw 6cqw;font:bold 4.2cqw/8cqw Georgia}
+.ad-table {table-layout:fixed;font-size:3.8cqw}
+.ad-table th {background:var(--light);height:16.5cqw;font:4.2cqw/.8 Arial;width:29%}
+.ad-table th:nth-child(2) {width:42%}
+.ad-table td {vertical-align:top;padding:4cqw 1.7cqw;border-right:1px solid var(--light)}
+.ad-table em,.ad-note {color:#ff4639;font-style:normal}
+.ad-note {border-radius:7cqw;background:var(--card);margin:2.8cqw;padding:2.6cqw 3cqw;font-size:3.2cqw;line-height:1.55}
+.ad-availability {display:block;margin:auto;color:var(--muted);font-size:3cqw}
+
+.attendance-hero {display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:65.33cqw;padding:0 4cqw 2.6cqw;background:#f54545 url(/images/activity/attendance-header.png) center/cover no-repeat;font-size:3.2cqw}
+.attendance-hero h2 {font-size:5.4cqw}
+.attendance-hero>div {display:flex;align-items:center;gap:1.4cqw;background:white;color:#ff5050;clip-path:polygon(0 0,100% 0,90% 50%,100% 100%,0 100%);padding:0 8cqw 0 1.4cqw;height:6.8cqw;margin:3.7cqw 0 2.1cqw}
+.attendance-hero b {font-size:4.5cqw}
+.attendance-hero strong {font-size:5.2cqw;margin-top:.8cqw}
+.attendance-hero footer {display:flex;justify-content:space-between;width:100%;margin-top:5.4cqw}
+.attendance-hero button {width:35.33cqw;height:8cqw;font-size:3.46cqw;background:linear-gradient(#ffbd40,#ff7f3d);border-radius:6cqw}
+.attendance-days {margin:4.26cqw 3.2cqw;display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw}
+.attendance-days li {background:var(--card);border-radius:1.3cqw;display:flex;align-items:center;flex-direction:column;height:29.4cqw;font-size:4.2cqw;padding-top:.85cqw}
+.attendance-days img {width:10.67cqw;height:10.67cqw;margin:3.5cqw 0 2.9cqw}
+.attendance-days small {color:var(--muted);font-size:3.46cqw}
+.attendance-days li:last-child {grid-column:1/-1;position:relative;padding:0 0 0 38cqw;justify-content:center;gap:3.4cqw}
+.attendance-days li:last-child img {position:absolute;width:36.5cqw;height:auto;left:3.2cqw;margin:0}
+.attendance-days li:last-child small {font-size:4.2cqw}
+.attendance-days li:last-child span {display:flex;align-items:center;gap:5cqw}
+.attendance-days li:last-child span::before,.attendance-days li:last-child span::after {content:'';width:3.4cqw;height:2px;background:linear-gradient(90deg,transparent,var(--muted))}
+.attendance-days li:last-child span::after {transform:rotate(180deg)}
+.attendance-button {width:93.6%;margin:auto}

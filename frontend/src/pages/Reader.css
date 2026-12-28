@@ -1,0 +1,18 @@
+﻿.reader{background:#212858;color:white;min-height:100dvh;font:16px/1.25 Arial,sans-serif;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.reader>header{background:#2b336e;position:sticky;top:0;z-index:2;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;min-height:50px;text-align:center;font-size:clamp(16px,4.75vw,19px)}
+.reader>header button{height:50px;font:34px/1 Arial}
+.reader-guide{padding:0 3.3%;font-size:14px;line-height:1.22}
+.reader-guide section{margin-bottom:25px}
+.reader-guide img{width:100%;height:auto;margin:17px auto}
+.reader-guide small{display:block;color:#c0c9f2;margin-bottom:10px}
+.reader-guide a,.reader-article a{display:inline-flex;align-items:center;min-height:42px;color:#80c2ff;font-weight:bold}
+.reader-banner{width:100%;aspect-ratio:500/186}
+.reader-links{margin:0 4%;padding-top:3%}
+.reader-links a{display:flex;align-items:center;gap:10px;min-height:64px;padding:0 6px 0 3px}
+.reader-links a+a{border-top:1px solid #323d78;margin-top:10px}
+.reader-links svg{width:24px;fill:currentColor;color:#61aaff;flex:none}
+.reader-links a:after{content:"";width:10px;height:10px;transform:rotate(45deg);border:solid #acb6d5;border-width:2px 2px 0 0;margin-left:auto}
+.reader-article{padding:20px 5%;font:15px/1.5 Arial,sans-serif;overflow-wrap:anywhere}
+.reader-article section{margin-bottom:20px}
+.reader-article h2{font-size:17px;font-weight:bold;margin-bottom:6px}
+.reader-article p{white-space:pre-line;color:#d5ddf8}
