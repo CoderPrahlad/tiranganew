@@ -21,7 +21,17 @@ export function when(value) {
   const c=calendar(value);
   return c ? c.date+' '+c.time : '—';
 }
-export function periodId(value) {
+export function periodId(value,game,seconds) {
+  const code={30:'10005',60:'10001',180:'10002',300:'10003'}[seconds];
+  if(game==='wingo' && code && value!=null) {
+    const close=Number(value);
+    if(!Number.isFinite(close) || close<=0)return '—';
+    // Midnight closes the previous UTC day's last draw.
+    const day=new Date(close-1);
+    const date=day.toISOString().slice(0,10).replaceAll('-','');
+    const sequence=Math.ceil((close-day.setUTCHours(0,0,0,0))/(seconds*1000));
+    return date+code+String(sequence).padStart(4,'0');
+  }
   const c=calendar(value);
   return c ? (c.iso+c.clock).replace(/\D/g,'') : '—';
 }

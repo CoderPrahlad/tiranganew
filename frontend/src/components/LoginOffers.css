@@ -1,0 +1,36 @@
+﻿.login-offers{margin:auto;width:min(92vw,414px);height:min(86dvh,608px);max-height:92dvh;padding:0;border:0;border-radius:13px;background:#212758;color:white;text-align:center;font:15px Arial;overflow:visible;--blue:linear-gradient(115deg,#26acf2,#2876f3)}
+.login-offers[open]{display:flex;flex-direction:column}
+.login-offers::backdrop{background:#02051caa}
+.login-offers header,.login-offers footer button{background:var(--blue);font:bold 20px Arial;padding:17px 5px;color:white;border-radius:12px 12px 0 0}
+.login-offers small{display:block;font:14px Arial;margin-top:10px}
+.offer-scroll{overflow:auto;flex:1;padding:20px 14px;overscroll-behavior:contain}
+.offer-scroll>img{width:100%}
+.login-offers footer{padding:17px 10px}
+.login-offers footer button{border-radius:40px;width:84%;padding:12px;letter-spacing:2px}
+.xmas-art,.security-sheet{background:radial-gradient(circle at 90% 5%,#10539d 0 16%,transparent 16%),linear-gradient(140deg,#051439,#064ca4);border-radius:16px;padding:22px 14px;font:14px/1.4 Arial}
+.xmas-art{background:radial-gradient(ellipse,#1488ec,#00174e 75%);font:bold 18px Arial;box-shadow:inset 0 0 24px #ffc84399}
+.xmas-art img{height:110px;display:block;margin:auto}
+.xmas-art b,.xmas-art strong{display:block;color:#ffda55;text-shadow:0 3px #914106,0 6px 8px #010b36;font:900 clamp(21px,6vw,30px)/1 Arial;margin:15px auto}
+.xmas-art strong{font-size:64px}
+.security-sheet>b{border:1px solid;border-radius:22px;color:#ffda55;padding:6px 12px}
+.security-sheet h2{margin:12px 0 0;font-size:26px}
+.security-sheet article{margin-top:12px;padding:12px;background:#f5f8ff;border-radius:12px;border-left:5px solid #ffce22;color:#405779;text-align:left}
+.security-sheet article+article{border-color:#ff5656}
+.security-sheet strong{display:block;color:#061b42;font-size:17px;margin-bottom:6px}
+.security-sheet ol{list-style:decimal;padding-left:22px;margin:0}
+.security-sheet li{margin:7px 0}
+.security-sheet li::marker{color:#117cee;font-weight:bold}
+.login-offers.step-2{max-height:calc(100dvh - 62px);bottom:44px;background:#38498e}
+.step-2 header{background:none;font:19px Arial}
+.step-2 .offer-scroll{padding:12px 7px;background:#2b336e}
+.step-2 article{background:#38498e;border-radius:14px;padding:14px;margin-bottom:12px;text-align:left}
+.step-2 article div,.step-2 footer,.step-2 label{display:flex;align-items:center;gap:5px;font-size:17px}
+.step-2 em,.step-2 article button{color:#ffaf31;font-style:normal}
+.step-2 em:last-child,.step-2 footer button{margin-left:auto}
+.step-2 p,.step-2 label,.step-2 small{color:#c3ceee;font-size:15px}
+.step-2 p{margin:12px 0}
+.step-2 article span{flex:1;text-align:center;font-size:14px;background:#212758;border-radius:22px;margin-right:5%}
+.step-2 article button{border:1px solid;border-radius:7px;padding:6px;width:30%}
+.step-2 footer button{width:33%;padding:6px;letter-spacing:0;font-size:18px}
+.step-2 input{width:22px;height:22px;clip-path:circle()}
+.login-offers .offer-close{position:absolute;top:calc(100% + 6px);left:calc(50% - 19px);width:38px;height:38px;border:2px solid white;border-radius:50%;font:34px/30px Arial;color:white}

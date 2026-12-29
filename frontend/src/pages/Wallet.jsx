@@ -1,4 +1,4 @@
-﻿import { inputIST } from '../../../shared/ist.mjs';
+import { inputIST } from '../../../shared/ist.mjs';
 import Logo from '../components/Logo';
 import useAuthStore from '../store/authStore';
 import useWallet from '../store/walletStore';
@@ -241,7 +241,7 @@ export default function Wallet() {
   const historyOnly = ['history', 'requests', 'transactions'].includes(view);
 
   const [amount, setAmount] = useState(
-    checkout ? params.get('amount') || '100' : params.get('amount') === '1000' ? '1000' : ''
+    checkout ? params.get('amount') || '100' : ['1000','10000','50000'].includes(params.get('amount')) ? params.get('amount') : ''
   );
 
   

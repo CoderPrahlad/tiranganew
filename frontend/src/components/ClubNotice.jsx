@@ -3,8 +3,8 @@ import client from '../api/client';
 import '../pages/Home.css';
 import {useEffect,useRef,useState} from 'react';
 import useAuthStore from '../store/authStore';
-import Logo from './Logo';
-import {Art,useSite} from './Site';
+import './LoginOffers.css';
+import {useSite} from './Site';
 
 import HomeImage from './HomeImage';
 import SandboxPreview,{activeDemo} from './SandboxPreview';
@@ -86,42 +86,15 @@ export default function ClubNotice({game,onClose}){
 }
 
 function Welcome({onClose}){
+  const navigate=useNavigate();
   const userId=useAuthStore(s=>s.user?.id);
-
-  const [slots]=useState(()=>['welcome','bonus','invite'].filter(slot=>{
-
-    try { return localStorage.getItem(`khelv-hide-${userId}-${slot}`)!=='1'; }
-    catch { return true; }
-  }));
-  const [index,setIndex]=useState(0);
-  const slot=slots[index];
-  if(!slot)return null;
-  return <Promo key={slot} slot={slot} storageKey={`khelv-hide-${userId}-${slot}`}
-    onClose={onClose} onNext={slots[index+1]?()=>setIndex(index+1):null}/>;
-}
-
-function Promo({slot,storageKey,onClose,onNext}){
-  const ref=useRef(null);
-  const [hidden,setHidden]=useState(false);
-  const [failed,setFailed]=useState(false);
   const {bannerArt}=useSite();
-  const artwork=slot==='welcome'?bannerArt?.tirangaWelcome:slot==='invite'?bannerArt?.tirangaInvite:null;
-  function toggle(event){
-    const checked=event.target.checked;
-    try {
-      if(checked)localStorage.setItem(storageKey,'1');
-      else localStorage.removeItem(storageKey);
-      setHidden(checked);
-      setFailed(false);
-    } catch { setFailed(true); }
-  }
-
-  const code=useAuthStore(s=>s.user?.referral_code);
-  const [title,description,image]={
-    welcome:['Welcome to Tiranga','Explore the games and check your latest announcements.','gift-crown.png'],
-    bonus:['Deposit bonus','Check Activity for current bonus offers and eligibility before depositing.','week-gift.png'],
-    invite:['Invite friends','Share your invitation code with friends. You can find your referral details in Promotion.','invite_wheel-Bw4Ypz7O.png']
-  }[slot];
+  const ref=useRef(null);
+  const [step,next]=useState(0);
+  const [failed,fail]=useState(false);
+  const key='tiranga-deposit-day-'+userId;
+  const today=()=>new Date(Date.now()+19800000).toISOString().slice(0,10);
+  const title=['XMAS SPECIAL BONUS 🎄','SCAM ALERT','Extra first deposit bonus'][step];
   useEffect(()=>{
     const dialog=ref.current;
     const before=document.body.style.overflow;
@@ -129,24 +102,47 @@ function Promo({slot,storageKey,onClose,onNext}){
     document.body.style.overflow='hidden';
     return ()=>{dialog.close();document.body.style.overflow=before;};
   },[]);
-  return <dialog className="promo-notice" ref={ref} aria-label={title} onCancel={onClose}>
-    <div className="promo-heading">
-      <Logo/>
-      <button type="button" aria-label="Close" onClick={onClose}>&times;</button>
+  function confirm(){
+    if(step===1){
+      try {if(localStorage.getItem(key)===today())return onClose();} catch {}
+    }
+    next(step+1);
+  }
+  function remember(e){
+    try {
+      if(e.target.checked)localStorage.setItem(key,today());
+      else localStorage.removeItem(key);
+      fail(false);
+    }catch{e.target.checked=false;fail(true);}
+  }
+  return <dialog ref={ref} className={'login-offers step-'+step} aria-label={title} onCancel={onClose}>
+    <header>{title}{step===2&&<small>Preview only · Check Activity for active rewards</small>}</header>
+    <div key={step} className="offer-scroll">
+      {step===0&&(bannerArt?.tirangaWelcome?<img src={bannerArt.tirangaWelcome} alt="Christmas offer"/>:
+        <div className="xmas-art">✦ ❄ Tiranga ❄ ✦<b>CHRISTMAS<br/>RECHARGE BONUS</b>
+          <img src="/images/activity/week-gift.png" alt=""/>
+          <strong>5%</strong>VIP 2 · Offer preview<small>Check Activity for current offers</small>
+        </div>)}
+      {step===1&&<div className="security-sheet"><b>SECURITY NOTICE</b><h2>Scam Alert</h2>Protect your account, OTP, and funds.
+        <article><strong>Withdrawal Security Warning</strong>
+          <ol><li>You never need to share an OTP to receive a withdrawal.</li>
+          <li>Keep your OTP, password and PIN private, even if someone claims to be from customer service.</li>
+          <li>Ignore unexpected payment links. Open the app directly to check your account.</li></ol>
+        </article>
+        <article><strong>Beware of Calls &amp; Messages</strong>Anyone asking you to transfer money to release a withdrawal may be trying to scam you. End the conversation.</article>
+        <article><strong>Need help?</strong>Contact customer service through your account. Report suspicious transactions to your bank immediately.</article>
+      </div>}
+      {step===2&&[[100000,800],[50000,500],[10000,200]].map(([amount,reward])=>
+        <article key={amount}><div>First deposit <em>{amount}</em><em>+ ₹{reward}.00</em></div>
+          <p>Example bonus for a first deposit of ₹{amount}</p>
+          <div><span>0/{amount}</span><button onClick={()=>navigate(amount>50000?'/activity/welcome':'/wallet?amount='+amount)}>{amount>50000?'Details':'Deposit'}</button></div>
+        </article>)}
     </div>
-    <div className="promo-content">
-      <Art src={artwork} alt="" fallback={<img src={'/images/activity/'+image} alt=""/>}/>
-      <h2>{title}</h2>
-      <p>{description}</p>
-      {slot==='invite'&&code&&<p>Your invitation code <strong>{code}</strong></p>}
-      <button type="button" className="promo-continue" onClick={onNext||onClose}>
-        {onNext?'Continue':'Got it'}
-      </button>
-    </div>
-    <label className="promo-hide">
-      <input type="checkbox" checked={hidden} onChange={toggle}/>
-      Don’t show this again
-    </label>
-    {failed&&<p role="alert">Couldn’t save your preference.</p>}
+    <footer>{step<2?<button onClick={confirm}>Confirm</button>:<>
+      <label><input type="checkbox" onChange={remember}/> No more reminders today</label>
+      <button onClick={()=>navigate('/activity')}>Activity</button>
+      {failed&&<small role="alert">Couldn’t save preference</small>}
+    </>}</footer>
+    {step===2&&<button className="offer-close" aria-label="Close" onClick={onClose}>×</button>}
   </dialog>;
 }

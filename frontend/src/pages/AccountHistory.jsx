@@ -106,7 +106,7 @@ function BetRecord({ item, format }) {
     </header>
     <dl>
       <div><dt>Type</dt><dd>{seconds ? duration + ' · ' + type : item.title}</dd></div>
-      <div><dt>Period</dt><dd>{item.period || periodId(item.closes_at)}</dd></div>
+      <div><dt>Period</dt><dd>{item.period || periodId(item.closes_at,item.game,item.seconds)}</dd></div>
       <div><dt>Order number</dt><dd>{item.id}</dd></div>
       {item.admin_note && <div><dt>Remarks</dt><dd>{item.admin_note}</dd></div>}
       {choice && <div><dt>Select</dt><dd>{selection || choice}</dd></div>}

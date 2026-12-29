@@ -444,7 +444,7 @@ function Monitor({ readOnly, game, durations, initial }) {
                 <span className={status === 'Active' && !round ? 'round-live' : ''}>{round ? 'Completed round' : status}</span>
               </div>
               <small>Period ID</small>
-              <h2>{selected ? periodId(selected.closes_at) : 'No scheduled round'}</h2>
+              <h2>{selected ? periodId(selected.closes_at,game,seconds) : 'No scheduled round'}</h2>
             </div>
             <div className="round-schedule">
               <div><small>Start</small><b>{when(selected?.starts_at)}</b></div>
@@ -520,7 +520,7 @@ function Monitor({ readOnly, game, durations, initial }) {
             )}
             {round && d.enabled && (
               <button onClick={() => selectRound(null)}>
-                Live · {periodId(d.current)} ↗
+                Live · {periodId(d.current,game,seconds)} ↗
               </button>
             )}
           </div>
@@ -532,7 +532,7 @@ function Monitor({ readOnly, game, durations, initial }) {
           <div className="live-bets-heading">
             <div>
               <h3>Live player entries</h3>
-              <small>{round ? 'Completed round entries' : `Updates every second · ${periodId(d.current)}`}</small>
+              <small>{round ? 'Completed round entries' : `Updates every second · ${periodId(d.current,game,seconds)}`}</small>
             </div>
             <strong>{d.entries} entries</strong>
           </div>
@@ -621,7 +621,7 @@ function Monitor({ readOnly, game, durations, initial }) {
                 <tbody>
                   {d.history.map(r => (
                     <tr key={r.closes_at}>
-                      <td>{periodId(r.closes_at)}</td>
+                      <td>{periodId(r.closes_at,game,seconds)}</td>
                       <td>{when(r.closes_at)}</td>
                       <td>{r.result.join(' · ')}</td>
                       <td>

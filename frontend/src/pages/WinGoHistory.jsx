@@ -1,4 +1,4 @@
-﻿import {useState} from 'react';
+import {useState} from 'react';
 import {Period} from './RoundEffects';
 
 const sum = result => result.reduce((total,n)=>total+Number(n),0);
@@ -25,7 +25,7 @@ function stats(results,n) {
   };
 }
 
-export function WinGoChart({history,game}) {
+export function WinGoChart({history,game,seconds}) {
   const [page,setPage]=useState(0);
   const [position,select]=useState(0);
   const {start,end,big,label,positions}=formats[game] || standard;
@@ -55,7 +55,7 @@ export function WinGoChart({history,game}) {
         const {closes_at}=row;
         const n=value(row);
         return <div key={closes_at}>
-          <Period ms={closes_at}/>
+          <Period game={game} seconds={seconds} ms={closes_at}/>
           {digits.map(d=><i key={d} className={d===n?'hit hit-'+n:''}>{d}</i>)}
           <b className={n>=big?'large':''}>{n>=big?'B':'S'}</b>
         </div>;
@@ -95,7 +95,7 @@ export function StrategyPreview({history,seconds,game}) {
       </div>
       {help && <p>This preview highlights past results only. It cannot predict future draws or place bets.</p>}
       {showHistory ? <div className="win-sample">{history.slice(0,10).map((row,i)=>
-        <p key={row.closes_at}><Period ms={row.closes_at}/><b>{results[i]}</b></p>)}
+        <p key={row.closes_at}><Period game={game} seconds={seconds} ms={row.closes_at}/><b>{results[i]}</b></p>)}
         {!results.length&&'No data'}</div> :
         <div className="win-choice"><img src="/images/tiranga/history-empty.svg" alt=""/>
           {selection ? 'BigSmall · '+selection : 'Please select a strategy'}
@@ -105,13 +105,16 @@ export function StrategyPreview({history,seconds,game}) {
     {['Big','Small'].map(side=>{
       const matches=results.filter(s=>s===side).length;
       return <section key={side}>
-        <div className="win-strategy-name"><img src={'/images/tiranga/'+game+'.png'} alt=""/>
-          <div><b>{game==='moto'?'1st place':label} · BigSmall</b><p>{side} · {side==='Big'?big+'–'+end:start+'–'+(big-1)}</p></div>
+        <div className="win-strategy-name">
+          <div><span className="strategy-avatar" aria-hidden="true">🦁</span>Micheal</div>
+          <div>BigSmall<p>{label} · {side==='Big'?big+'–'+end:start+'–'+(big-1)}</p>
+            <span className="strategy-tag">{side}</span> <span className="strategy-tag">Preview</span>
+          </div>
         </div>
         <p>Result frequency <strong>{results.length?(100*matches/results.length).toFixed(1)+'%':'—'}</strong></p>
         <p>Matching rounds <b>{matches}</b></p><p>Total rounds <b>{results.length}</b></p>
         <button className="win-follow" aria-pressed={selection===side} onClick={()=>select(side)}>
-          {selection===side?'Stop preview':'Follow Strategy · Preview'}
+          {selection===side?'Stop preview':'Follow Strategy'}
         </button>
       </section>;
     })}

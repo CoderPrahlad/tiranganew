@@ -1359,7 +1359,7 @@ export default function Account() {
             )}
 
             <button className="ac-safe" onClick={()=>open('Safe')}>
-              <ProfileIcon name="vault"/>
+              <svg aria-hidden="true" viewBox="0 0 98 98"><use href="/images/tiranga/safe.svg#icon-vault"/></svg>
               <span><strong>Safe</strong><small>{savings.data?.disabled?'Safe requires an active INR account.':'The daily interest rate is 0.1%, calculated every minute.'}</small></span>
               <b>{savings.data && !savings.data.disabled ? formatMoney(savings.data.total/100) : '---'}</b><i className="ac-chevron"/>
             </button>

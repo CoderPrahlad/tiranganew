@@ -1,4 +1,4 @@
-﻿import {Countdown,NumberBall,duration} from './LotteryFrame';
+import {Countdown,NumberBall,duration} from './LotteryFrame';
 import {Period,CountdownCover} from './RoundEffects';
 
 export function RoundTicket({data,left,showRules,children}) {
@@ -11,7 +11,7 @@ export function RoundTicket({data,left,showRules,children}) {
     <div>
       <b>Time remaining</b>
       <Countdown left={left}/>
-      <strong><Period ms={data.closes_at}/></strong>
+      <strong><Period game={data.name==='WinGo'?'wingo':undefined} seconds={data.seconds} ms={data.closes_at}/></strong>
     </div>
   </section>;
 }
