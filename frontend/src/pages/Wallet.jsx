@@ -1,4 +1,4 @@
-import { inputIST } from '../../../shared/ist.mjs';
+import { paymentOrderNumber, inputIST } from '../../../shared/ist.mjs';
 import Logo from '../components/Logo';
 import useAuthStore from '../store/authStore';
 import useWallet from '../store/walletStore';
@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { MemberPage, when, useRemote } from '../components/Member';
 import './Wallet.css';
+import {demoDeposits} from './demoHistory';
 import OrderNumber from '../components/OrderNumber';
 import client from '../api/client';
 
@@ -747,7 +748,7 @@ export default function Wallet() {
 
   if (historyOnly) {
     return <MemberPage title="Deposit history" backTo={historyBack}>
-      <DepositHistory requests={requests} state={depositHistory} messages={messages}/>
+      <DepositHistory requests={requests} demo={isDemo} state={depositHistory} messages={messages}/>
     </MemberPage>;
   }
 
@@ -866,7 +867,7 @@ export default function Wallet() {
             <button key={item.id} type="button" onClick={() => navigate(historyPath)}>
               <span><b>Deposit</b>{item.status === 'approved' ? <span style={{color:'#10d574'}}>Complete</span> : <Status status={item.status}/>} &rsaquo;</span>
               <span>Order amount <em>{money(item.amount)}</em></span>
-              <span>Order number <small>#{item.id}</small></span>
+              <span>Order number <small style={{overflowWrap:'anywhere',textAlign:'right'}}>{paymentOrderNumber('RC', item)}</small></span>
               <span>Submitted <small>{when(item.created_at)}</small></span>
             </button>
           ))}
@@ -890,11 +891,12 @@ export default function Wallet() {
   );
 }
 
-function DepositHistory({requests, state, messages}) {
+function DepositHistory({requests, state, messages, demo}) {
   const [method, setMethod] = useState('all');
   const [status, setStatus] = useState('');
   const [date, setDate] = useState('');
-  const filtered = requests.filter(item => {
+  const preview = demo && !state.error && state.data?.requests?.length===0;
+  const filtered = (preview ? demoDeposits : requests).filter(item => {
     const channel = item.usdt ? (item.network === 'BEP20' ? 'bep20' : 'usdt') : item.paymentMethod;
     return (method === 'all' || channel === method)
       && (!status || status === item.status)
@@ -932,7 +934,8 @@ function DepositHistory({requests, state, messages}) {
       </label>
     </div>
     {messages}
-    {!state.data && !state.error ? <p role="status">Retrieving records?</p>
+    {preview && <p className="cash-demo">Demo history · Sample deposits only</p>}
+    {!state.data && !state.error ? <p role="status">Retrieving records…</p>
       : !filtered.length ? !state.error && <div className="dh-empty" role="status">
           <img src="/images/tiranga/history-empty.svg" alt=""/>No data
         </div> : (
@@ -944,7 +947,7 @@ function DepositHistory({requests, state, messages}) {
             <summary><span>{paid?'You get':'Type'}</span><b>{paid?money(item.amount):type}</b></summary>
             <div>
               {item.usdt && <p>{item.usdt} USDT</p>}
-              <p>{item.usdt?'TxID':'UTR'} · {item.utr || '—'}</p>
+              <p>Order amount · {money(item.amount)}</p>
               {item.reviewed_at && <p>Reviewed · {when(item.reviewed_at)}</p>}
             </div>
           </details>;
@@ -955,7 +958,8 @@ function DepositHistory({requests, state, messages}) {
             <dl>
               {paid&&<div><dt>Type</dt><dd>{type}</dd></div>}
               <div><dt>Time</dt><dd>{inputIST(item.created_at).replace('T',' ')}</dd></div>
-              <OrderNumber value={item.id}/>
+              <OrderNumber value={paymentOrderNumber('RC', item)}/>
+              <div><dt>{item.usdt?'TxID':'UTR'}</dt><dd>{item.utr || '—'}</dd></div>
             </dl>
           </article>;
         })

@@ -2,8 +2,9 @@ import useAuthStore from '../store/authStore';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Loading, useRemote } from '../components/Member';
-import { inputIST, periodId } from '../../../shared/ist.mjs';
+import { paymentOrderNumber, inputIST, periodId } from '../../../shared/ist.mjs';
 import './AccountHistory.css';
+import {demoWithdrawals} from './demoHistory';
 import OrderNumber from '../components/OrderNumber';
 
 export const money = (value,unit='₹') => value == null ? '—' : unit + Number(value).toLocaleString('en-US', {
@@ -66,7 +67,7 @@ export function WithdrawalRecord({ item }) {
       </>}
       <div><dt>Type</dt><dd>{methods[item.method] || item.method}</dd></div>
       <div><dt>Time</dt><dd>{dateTime(item.created_at)}</dd></div>
-      <OrderNumber value={item.id}/>
+      <OrderNumber value={paymentOrderNumber('WD', item)}/>
       {item.method!=='usdt' && <div><dt>UTR</dt><dd>{item.utr || '—'}</dd></div>}
       <div><dt>Remarks</dt><dd>{item.admin_note}</dd></div>
     </dl>
@@ -155,7 +156,11 @@ export default function AccountHistory({ kind, vip = false, initialGame = 'wingo
   if (tab !== 'all') query.set(games ? 'category' : 'method', tab);
   const state = useRemote(endpoint + '?' + query, games ? 30000 : 6000);
   const data = state.data;
-  const items = Array.isArray(data?.[kind]) ? data[kind] : null;
+  const preview = demo && cashouts && !state.error && data?.withdrawals?.length===0 && page===1;
+  const items = preview ? demoWithdrawals.filter(item =>
+    (tab==='all' || tab===item.method) && (!filter || item.status===filter) &&
+    (!date || inputIST(item.created_at).startsWith(date))
+  ) : Array.isArray(data?.[kind]) ? data[kind] : null;
   const pages = data ? Math.ceil(data.total / data.size) : 0;
   const options = games ? data?.options || [] : Object.entries(cashouts ? states : types).map(([code,title]) => ({code, title}));
 
@@ -196,6 +201,7 @@ export default function AccountHistory({ kind, vip = false, initialGame = 'wingo
         {date && <button aria-label="Clear date" onClick={() => { setDate(''); changePage(1); }}>×</button>}
       </label>
     </div>}
+    {preview && <p className="cash-demo">Demo history · Sample withdrawals only</p>}
     {data != null && !items
       ? <button className="member-alert" onClick={state.reload}>History unavailable · Retry</button>
       : <Loading state={state}/>}

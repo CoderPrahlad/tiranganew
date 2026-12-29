@@ -42,3 +42,9 @@ export function inputIST(value) {
 export function fromInputIST(value) {
   return value ? new Date(value+'+05:30').toISOString() : null;
 }
+
+export function paymentOrderNumber(prefix, {id, created_at}) {
+  const stamp = inputIST(created_at).replace(/\D/g, '');
+  if (!stamp || !/^\d+$/.test(String(id))) return id;
+  return prefix + stamp + String(id).padStart(6, '0');
+}
