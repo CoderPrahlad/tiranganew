@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { MemberPage, when, useRemote } from '../components/Member';
 import './Wallet.css';
+import OrderNumber from '../components/OrderNumber';
 import client from '../api/client';
 
 const AMOUNTS = [100,500,1000,2000,3000,5000,10000,20000,50000];
@@ -920,8 +921,8 @@ function DepositHistory({requests, state, messages}) {
         <select aria-label="Deposit status" value={status} onChange={e=>setStatus(e.target.value)}>
           <option value="">All</option>
           <option value="pending">Pending</option>
-          <option value="approved">Approved</option>
-          <option value="rejected">Rejected</option>
+          <option value="approved">Complete</option>
+          <option value="rejected">Failed</option>
         </select>
       </label>
       <label>
@@ -935,38 +936,29 @@ function DepositHistory({requests, state, messages}) {
       : !filtered.length ? !state.error && <div className="dh-empty" role="status">
           <img src="/images/tiranga/history-empty.svg" alt=""/>No data
         </div> : (
-        filtered.map(item => (
-          <div key={item.id} style={{
-            background: '#181c48',
-            borderRadius: 8,
-            padding: 12,
-            marginTop: 10
-          }}>
-            <div style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              gap: 8
-            }}>
-              <strong>{money(item.amount)}</strong>
-              <Status status={item.status} />
+        filtered.map(item => {
+          const paid=item.status==='approved';
+          const type=item.usdt ? 'USDT · '+(item.network || 'TRC20') :
+            PAYMENT_METHODS.find(m=>m.id===item.paymentMethod)?.label || item.paymentMethod || 'INR';
+          const details=<details className={paid?'cash-credit':'cash-type'}>
+            <summary><span>{paid?'You get':'Type'}</span><b>{paid?money(item.amount):type}</b></summary>
+            <div>
+              {item.usdt && <p>{item.usdt} USDT</p>}
+              <p>{item.usdt?'TxID':'UTR'} · {item.utr || '—'}</p>
+              {item.reviewed_at && <p>Reviewed · {when(item.reviewed_at)}</p>}
             </div>
-
-            <div style={{
-              ...styles.muted,
-              marginTop: 8,
-              lineHeight: 1.8,
-              overflowWrap: 'anywhere'
-            }}>
-              <div>{item.usdt ? item.usdt+' USDT \u00b7 '+(item.network || 'TRC20') : 'Smart pick · INR'}</div>
-              <div>{item.usdt ? 'TxID' : 'UTR'}: {item.utr}</div>
-              <div>Order number: #{item.id}</div>
-              <div>
-                Submitted · {when(item.created_at)}
-                {item.reviewed_at && <div>Reviewed · {when(item.reviewed_at)}</div>}
-              </div>
-            </div>
-          </div>
-        ))
+          </details>;
+          return <article className="cash-ticket cash-deposit" key={item.id}>
+            <header><strong>Deposit</strong><b className={item.status}>{paid?'Complete':item.status==='rejected'?'Failed':item.status}</b></header>
+            <dl><div><dt>Order amount</dt><dd className="cash-amount">{money(item.amount)}</dd></div></dl>
+            {details}
+            <dl>
+              {paid&&<div><dt>Type</dt><dd>{type}</dd></div>}
+              <div><dt>Time</dt><dd>{inputIST(item.created_at).replace('T',' ')}</dd></div>
+              <OrderNumber value={item.id}/>
+            </dl>
+          </article>;
+        })
       )}
   </section>;
 }

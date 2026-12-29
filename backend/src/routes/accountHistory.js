@@ -79,7 +79,8 @@ async function withdrawals(req, res) {
   }
   const { rows, ...meta } = await q.read(
     `SELECT COUNT(*) OVER() total, CAST(id AS CHAR) id, amount, method, trc20_address, usdt_amount, status, admin_note, created_at, reviewed_at,
-       CASE WHEN method='usdt' THEN (SELECT payment_reference FROM manual_withdrawal_confirmations m WHERE m.withdrawal_request_id=w.id AND m.user_id=w.user_id) END AS txid
+       CASE WHEN method='usdt' THEN (SELECT payment_reference FROM manual_withdrawal_confirmations m WHERE m.withdrawal_request_id=w.id AND m.user_id=w.user_id) END AS txid,
+       CASE WHEN method IN ('bank','upi') THEN (SELECT payment_reference FROM manual_withdrawal_confirmations m WHERE m.withdrawal_request_id=w.id AND m.user_id=w.user_id) END AS utr
        FROM withdrawal_requests w`, 'w.id'
   );
   const withdrawalsEnabled = !req.user.viewer && await productionReady(pool);

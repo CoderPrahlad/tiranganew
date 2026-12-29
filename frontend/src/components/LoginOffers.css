@@ -34,3 +34,25 @@
 .step-2 footer button{width:33%;padding:6px;letter-spacing:0;font-size:18px}
 .step-2 input{width:22px;height:22px;clip-path:circle()}
 .login-offers .offer-close{position:absolute;top:calc(100% + 6px);left:calc(50% - 19px);width:38px;height:38px;border:2px solid white;border-radius:50%;font:34px/30px Arial;color:white}
+.login-offers{width:min(82vw,336px);height:auto;max-height:min(74dvh,490px);font-size:14px}
+.login-offers header{font-size:17px;padding:12px 4px}
+.login-offers .offer-scroll{flex:0 1 auto;padding:12px}
+.login-offers footer{padding:12px}
+.login-offers footer button{padding:9px;font-size:16px}
+.login-offers .xmas-art{padding:16px 8px;font-size:15px}
+.login-offers .xmas-art b{font-size:23px}
+.login-offers .xmas-art strong{font-size:48px;margin:10px auto}
+.login-offers .xmas-art img{height:76px}
+.login-offers .security-sheet{padding:16px 9px;font-size:13px}
+.login-offers.step-2{max-height:min(72dvh,490px)}
+.login-offers.step-2 article{padding:10px}
+.login-offers.step-2 article div{font-size:14px}
+.login-offers.step-2 :is(label,p,small){font-size:13px}
+.login-offers.step-2 footer button{font-size:15px;padding:6px}
+.login-offers.step-2 article button{padding:6px 2px}
+@media(max-width:400px){
+  .login-offers.step-2 article div:first-child{display:block;line-height:1.5}
+  .login-offers.step-2 article em:last-child{display:block}
+  .login-offers.step-2 label{font-size:12px}
+  .login-offers.step-2 footer button{font-size:13px}
+}

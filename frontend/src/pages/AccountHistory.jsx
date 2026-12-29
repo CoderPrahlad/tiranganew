@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { Loading, useRemote } from '../components/Member';
 import { inputIST, periodId } from '../../../shared/ist.mjs';
 import './AccountHistory.css';
+import OrderNumber from '../components/OrderNumber';
 
 export const money = (value,unit='₹') => value == null ? '—' : unit + Number(value).toLocaleString('en-US', {
   minimumFractionDigits: 2, maximumFractionDigits: 2
@@ -54,19 +55,20 @@ export function NoRecords() {
 export function WithdrawalRecord({ item }) {
   const key = item.status?.toLowerCase();
   const status = aliases[key] || key;
-  return <article className="ah-record">
-    <header><strong>Withdraw</strong><b className={'ah-state ' + status}>{states[status] || item.status}</b></header>
+  return <article className="ah-record cash-ticket">
+    <header><strong>Withdraw</strong><b className={'ah-state ' + status}>{status==='successful'?'Completed':states[status] || item.status}</b></header>
     <dl>
-      <div><dt>Withdrawal amount</dt><dd>{money(item.amount)}</dd></div>
+      <div><dt>Balance</dt><dd className="cash-amount">{money(item.amount)}</dd></div>
       {item.method==='usdt'&&<>
         <div><dt>USDT · TRC20</dt><dd>{item.usdt_amount}</dd></div>
         <div><dt>Address</dt><dd style={{overflowWrap:'anywhere'}}>{item.trc20_address}</dd></div>
         {item.txid&&<div><dt>TxID</dt><dd style={{overflowWrap:'anywhere'}}>{item.txid}</dd></div>}
       </>}
-      <div><dt>Payment method</dt><dd>{methods[item.method] || item.method}</dd></div>
+      <div><dt>Type</dt><dd>{methods[item.method] || item.method}</dd></div>
       <div><dt>Time</dt><dd>{dateTime(item.created_at)}</dd></div>
-      <div><dt>Order number</dt><dd>{item.id}</dd></div>
-      {item.admin_note && <div><dt>Remarks</dt><dd>{item.admin_note}</dd></div>}
+      <OrderNumber value={item.id}/>
+      {item.method!=='usdt' && <div><dt>UTR</dt><dd>{item.utr || '—'}</dd></div>}
+      <div><dt>Remarks</dt><dd>{item.admin_note}</dd></div>
     </dl>
   </article>;
 }
